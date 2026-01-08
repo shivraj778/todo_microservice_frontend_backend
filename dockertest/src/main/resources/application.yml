@@ -1,0 +1,35 @@
+
+
+#readvalue = "default"
+#spring.profiles.active = prod
+
+
+
+
+server:
+  port: 8081
+spring:
+  application:
+    name: dockertest
+  datasource:
+    url: "jdbc:postgresql://localhost:5432/library_mgmt"
+    driverClassName: org.postgresql.Driver
+    username: "postgres"
+    password: "root"
+  jpa:
+    hibernate:
+      ddl-auto: "update"
+    show-sql: true
+
+logging:
+  pattern:
+    console: "${LOGPATTERN_CONSOLE:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %msg%n}"
+
+eureka:
+  instance:
+    preferIpAddress: true
+  client:
+    fetchRegistry: true
+    registerWithEureka: true
+    serviceUrl:
+      defaultZone: http://localhost:8071/eureka/

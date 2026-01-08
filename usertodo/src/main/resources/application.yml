@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: usertodo
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: caches
+
+eureka:
+  instance:
+    preferIpAddress: true
+  client:
+    fetchRegistry: true
+    registerWithEureka: true
+    serviceUrl:
+      defaultZone: http://localhost:8071/eureka/
+
+

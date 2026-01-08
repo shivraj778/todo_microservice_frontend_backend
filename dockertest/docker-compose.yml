@@ -1,0 +1,15 @@
+services:
+  dockertest:
+    image: "shivrajp/dockertest:v1"
+    container_name: dockertest-ms
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - testing
+networks:
+  testing:
+    driver: bridge
